@@ -91,6 +91,7 @@ def _resolve_lib_path(variant: str) -> str:
     for ext in [".so", ".dll"]:
         filename = f"libdynamics_{variant}{ext}"
         candidates.extend([
+            os.path.join(pkg_dir, filename),
             os.path.join(project_root, "build", filename),
             os.path.join(project_root, filename),
         ])

@@ -26,7 +26,7 @@ class MakeBuildExt(build_ext):
 
 setup(
     name="robotdyn",
-    version="2.0.0",
+    version="2.1.0",
     description="Two-link robot arm dynamics replay with ctypes C integrator, OpenCV/Kalman, and animation",
     packages=find_packages(),
     python_requires=">=3.10",

@@ -101,3 +101,26 @@ at which point the trajectory diverges from the golden reference.
 
 See [`docs/bug_analysis.md`](docs/bug_analysis.md) for the full
 Valgrind and GDB diagnostic session transcripts.
+
+
+---
+
+## v2.1 (`v2/` Directory)
+
+`v2/` upgrades the project with:
+1. **Deterministic Trajectory Divergence (`v2/src/dynamics.c`)**: Struct-wrapped RK4 stack layout so the off-by-one write deterministically zeroes `dt` and stalls the integrator (`4.25 rad` divergence).
+2. **OpenCV + Kalman Filter (`v2/robotdyn/angle_extractor.py`)**: HSV contour localisation + discrete 2-state Kalman velocity estimation.
+3. **Real-Time Side-by-Side Animation (`v2/robotdyn/animation.py`)**: Live/GIF playback of rendered frames with C-integrated skeleton overlay and error plots.
+4. **Automatic C Build (`v2/setup.py`)**: `pip install .` compiles the C shared libraries automatically.
+5. **GitHub Actions CI (`v2/.github/workflows/ci.yml`)**: Automated `make test-c`, `make valgrind`, and `pytest` checks.
+
+### Quick Start (`v2.1`)
+```bash
+cd v2
+make
+python3 -m robotdyn.replay                  # Buggy: FAIL (4.25 rad error)
+make valgrind                               # Catches off-by-one memory bug
+ROBOTDYN_LIB=fixed python3 -m robotdyn.replay   # Fixed: PASS
+ROBOTDYN_LIB=fixed pytest tests/ -v             # 20 passed
+ROBOTDYN_LIB=fixed python3 -m robotdyn.animation --save replay_fixed.gif
+```
