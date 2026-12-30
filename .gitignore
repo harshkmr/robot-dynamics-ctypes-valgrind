@@ -1,0 +1,17 @@
+# Build & compiled artifacts
+build/
+v2/build/
+*.so
+*.dll
+*.exe
+*.o
+*.egg-info/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+v2/.pytest_cache/
+
+# Generated animations
+*.gif

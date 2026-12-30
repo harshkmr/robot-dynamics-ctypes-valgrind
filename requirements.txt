@@ -1,0 +1,8 @@
+numpy>=1.24
+Pillow>=10.0
+matplotlib>=3.7
+scipy>=1.11
+pytest>=7.0
+pytest-cov
+# Optional for CV-based angle extraction:
+# opencv-python>=4.8
