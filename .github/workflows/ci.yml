@@ -1,0 +1,49 @@
+name: Robot Dynamics v2 CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install system dependencies (gcc, make, valgrind)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc make valgrind
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install package and dev dependencies
+        working-directory: v2
+        run: |
+          pip install --upgrade pip
+          pip install ".[dev]"
+
+      - name: Run C unit test harness
+        working-directory: v2
+        run: make test-c
+
+      - name: Verify Valgrind catches the memory bug in buggy library
+        working-directory: v2
+        run: |
+          if make valgrind; then
+            echo "ERROR: Valgrind should have failed on the buggy library!"
+            exit 1
+          else
+            echo "SUCCESS: Valgrind caught the off-by-one memory bug as expected."
+          fi
+
+      - name: Run pytest suite on fixed library
+        working-directory: v2
+        run: ROBOTDYN_LIB=fixed pytest tests/ -v
